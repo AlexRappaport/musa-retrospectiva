@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"dir": "daki-9xqd", "key": "daki"}, {"dir": "sabin-6u5p", "key": "sabin"}, {"dir": "viveo-w1fj", "key": "viveo"}, {"dir": "teixeira-vzgi", "key": "teixeira"}, {"dir": "pinacoteca-snc3", "key": "pinacoteca"}, {"dir": "fito-1fa0", "key": "fito"}, {"dir": "cidade-cqgn", "key": "cidade"}, {"dir": "amcham-g53n", "key": "amcham"}, {"dir": "amazonas-td1e", "key": "amazonas"}, {"dir": "share-448x", "key": "share"}, {"dir": "cabana-5bgz", "key": "cabana"}, {"dir": "osaka-f1cg", "key": "osaka"}, {"dir": "beacon-pmpq", "key": "beacon"}, {"dir": "stnicholas-csm9", "key": "stnicholas"}, {"dir": "shopper-8kao", "key": "shopper"}, {"dir": "mcassab-cm7e", "key": "mcassab"}]
+        include: [{"dir": "brasmetal-ii05", "key": "brasmetal"}, {"dir": "ism-vtkm", "key": "ism"}, {"dir": "innova-ow0p", "key": "innova"}, {"dir": "varejao-ctu8", "key": "varejao"}]
     steps:
       - uses: actions/checkout@v4
         with:
