@@ -1,0 +1,38 @@
+# Gera versões leves (≈4 Mbps) dos vídeos do Release "videos" e sobe no Vercel Blob para o botão Compartilhar.
+# Dispara quando .render/share-request.txt muda. Requer o segredo BLOB_READ_WRITE_TOKEN.
+name: Share videos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.render/share-request.txt']
+permissions:
+  contents: write
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .render
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Checa o token
+        run: test -n "$BLOB_READ_WRITE_TOKEN" || (echo "Falta o segredo BLOB_READ_WRITE_TOKEN" && exit 1)
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Baixa os vídeos do Release e gera as versões leves
+        run: |
+          mkdir -p src share
+          gh release download videos -R ${{ github.repository }} -p 'Retrospectiva_Musa_2026_*.mp4' -D src
+          for f in src/*.mp4; do
+            ffmpeg -loglevel error -y -i "$f" -c:v libx264 -preset veryfast -b:v 4M -maxrate 5M -bufsize 10M -pix_fmt yuv420p -movflags +faststart "share/$(basename "$f")"
+          done
+          du -sh share
+      - run: cd .render && npm install --silent @vercel/blob@1 && node share.mjs ../share
+      - name: Publica a lista de links no Release
+        run: gh release upload videos .render/share-urls.json --clobber -R ${{ github.repository }}
