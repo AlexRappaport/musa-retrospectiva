@@ -217,7 +217,7 @@ trio:'data:image/webp;base64,UklGRgbHAwBXRUJQVlA4WAoAAAAQAAAApwUAPQQAQUxQSKGuAQA
 };
 const SAGE='#e5eedb',BLUE='#3f78e6',ORANGE='#ff9251',INK='#3f3f3f';
 /* ===== CLIENTE: todos os números e textos variáveis vêm daqui (planilha "Roteiro por cliente") ===== */
-const CLIENTS={"brasilgrafica": {"name": "Brasilgráfica", "art": "a", "logo": {"w": "brasilgrafica", "d": "brasilgrafica_dark", "ar": 1.6576402321083172, "k": 1.45, "kc": 1.5, "k2": 1.8}, "vol": {"v": 31, "suf": " mil", "unit": "Sacos de lixo", "dest": "levados até o destino certo", "icon": "saco2", "us": 92.5}, "day": {"v": 2, "u": "ton"}, "top": {"title": "Top 3", "rows": [["Efluentes e lodos", 540, "ton", 86, "i_efluente"], ["Embalagens e materiais contaminados", 58, "ton", 9, "i_contam"], ["Pó de serra", 33, "ton", 5, "i_po"]]}, "geo": {"pts": 1, "cid": 1, "uf": 1, "ufs": ["SP"], "day": 0, "tot": 180}, "nogeo": 1, "conq": [{"k": "co2", "t": 30, "n": 500, "ns": 336}, {"k": "desvio", "t": 32, "n": 1, "ns": 336}], "arq": 6, "fin": [{"v": 31, "suf": " mil", "l": "sacos de lixos destinados"}, {"v": 180, "suf": "", "l": "coletas no ano"}], "art2": "A", "fts": 110, "arqd": {"name": "O Domador dos Elementos", "t": ["Domador", "dos Elementos"], "icon": "arq6", "box": [293.5, 593.5, 294.5, 346.5], "rot": 0, "tx": ["Você tem um talento especial para lidar", "com o perigo. <b>Com você, até os resíduos</b>", "<b>mais difíceis estão em boas mãos.</b>"], "ts": 120, "ns": 57.7}}};
+const CLIENTS={"brasilgrafica": {"name": "Brasilgráfica", "art": "a", "logo": {"w": "brasilgrafica", "d": "brasilgrafica_dark", "ar": 1.6576402321083172, "k": 1.45, "kc": 1.5, "k2": 1.8}, "vol": {"v": 31, "suf": " mil", "unit": "Sacos de lixo", "dest": "levados até o destino certo", "icon": "saco2", "us": 92.5}, "day": {"v": 2, "u": "ton"}, "top": {"title": "Top 3", "rows": [["Efluentes e lodos", 540, "ton", 86, "i_efluente"], ["Embalagens e materiais contaminados", 58, "ton", 9, "i_contam"], ["Pó de serra", 33, "ton", 5, "i_po"]]}, "geo": {"pts": 1, "cid": 1, "uf": 1, "ufs": ["SP"], "tot": 180, "day": 4, "per": "semana"}, "conq": [{"k": "co2", "t": 30, "n": 500, "ns": 336}, {"k": "desvio", "t": 32, "n": 1, "ns": 336}], "arq": 6, "fin": [{"v": 31, "suf": " mil", "l": "sacos de lixos destinados"}, {"v": 180, "suf": "", "l": "coletas no ano"}], "art2": "A", "fts": 110, "arqd": {"name": "O Domador dos Elementos", "t": ["Domador", "dos Elementos"], "icon": "arq6", "box": [293.5, 593.5, 294.5, 346.5], "rot": 0, "tx": ["Você tem um talento especial para lidar", "com o perigo. <b>Com você, até os resíduos</b>", "<b>mais difíceis estão em boas mãos.</b>"], "ts": 120, "ns": 57.7}}};
 const CK=(()=>{let q=null;try{q=new URLSearchParams(location.search).get('c')}catch(e){}const h=(location.hash||'').slice(1);return CLIENTS[q]?q:CLIENTS[h]?h:Object.keys(CLIENTS)[0]})();
 const CL=CLIENTS[CK],AQ=CL.arqd,NOGEO=!!CL.nogeo;document.title=`Retrospectiva Musa × ${CL.name} 2026`;
 const VF=(v,d)=>d?v.toFixed(d).replace('.',','):fmt(v);
@@ -392,7 +392,7 @@ const scenes=[
   orbs(t){const w=Math.sin(t*.35)*30;return {O1:[R.c7A[0]+w,R.c7A[1],1604,-8,.8],O2:[R.c7B[0]-w,R.c7B[1],1604,-98,1]}}},
  {name:`${fmt(CL.geo.pts)} pontos`,dur:7.2,base:'cG',chrome:0,
   orbs(t){return {O1:[R.c8[0],R.c8[1],R.c8[2],R.c8[3]+Math.sin(t*.6)*6,R.c8[4]]}}},
- {name:`${fmt(CL.geo.day)} coletas por dia`,dur:6.6,base:'cG',chrome:0,scroll:1,
+ {name:`${fmt(CL.geo.day)} coletas por ${CL.geo.per||'dia'}`,dur:6.6,base:'cG',chrome:0,scroll:1,
   orbs(t){const fin=eo(P(t,.2,1.8));return {O1:[R.c8[0],lerp(R.c8[1],R.c8[1]-80,fin),R.c8[2],R.c8[3],R.c8[4]]}}},
  {name:'Conquistas do ano',dur:5,base:'cK',chrome:1,sec:1,
   orbs(t){const a=t*.35;return {B1:[540+140*Math.cos(a),R.c1T[1]+60*Math.sin(a),1480,R.c1T[3]+t*6,1],B2:[540-140*Math.cos(a),R.c1B[1]-60*Math.sin(a),1480,R.c1B[3]+t*6,1]}}},
@@ -564,13 +564,13 @@ const SCR=(a,b)=>`<div class="a scr" style="left:0;top:162px;width:880px;height:
  const el=cardEl('c6',`${FRM(true)}${HDR('Pontos de Coleta',241,true)}
   ${TX(['Demos futuro para','seus resíduos em:'],{top:370.5,size:42,lh:46,track:-2.5,inter:true,color:INK,cls:'intro'})}
   <p class="cl rich clip n" style="top:485px;padding-top:20px;font-size:331px;line-height:331px;letter-spacing:-16.5px;background-image:${GD}">0</p>
-  <p class="cl rich clip u" style="top:790px;font-size:179px;line-height:179px;letter-spacing:-8.95px;padding-bottom:30px;background-image:${GD}">pontos</p>
+  <p class="cl rich clip u" style="top:790px;font-size:179px;line-height:179px;letter-spacing:-8.95px;padding-bottom:30px;background-image:${GD}">${CL.geo.pts===1?'ponto':'pontos'}</p>
   ${DIV(1009,true)}
   <p class="cl cid" style="top:1075.5px;font:400 41px/41px Inter;letter-spacing:-2.46px;color:${INK}">${CL.geo.uf===1?(CL.geo.cid===1?`No estado de <b style="font-weight:600">${UFN[CL.geo.ufs[0]]}</b><span class="c" hidden></span><span class="e" hidden></span>`:`Em <b style="font-weight:600"><span class="c">0</span> cidades</b><span class="e" hidden></span>`):`Em <b style="font-weight:600"><span class="c">0</span> ${CL.geo.cid===1?'cidade':'cidades'}</b> e <b style="font-weight:600"><span class="e">0</span> estados</b>`}</p>`,
  `${FRM(true)}${HDR('Pontos de Coleta',241,true)}
   <p class="cl kick" style="top:299px;font:400 42px/42px Inter;letter-spacing:-2.5px;color:${INK}">Foram mais de</p>
   <p class="cl rich clip big1" style="top:365.5px;padding-top:20px;font-size:315px;line-height:315px;letter-spacing:-15.75px;background-image:${GD}"><span class="k">0</span></p>
-  <p class="cl rich clip big2" style="top:701.5px;font-size:181px;line-height:163px;letter-spacing:-9px;padding-bottom:40px;background-image:${GD}">${CL.geo.day===1?'coleta':'coletas'}<br>por dia</p>
+  <p class="cl rich clip big2" style="top:${CL.geo.per?725:701.5}px;font-size:${CL.geo.per?142:181}px;line-height:${CL.geo.per?132:163}px;letter-spacing:${CL.geo.per?-7:-9}px;padding-bottom:40px;background-image:${GD}">${CL.geo.day===1?'coleta':'coletas'}<br>por ${CL.geo.per||'dia'}</p>
   ${DIV(1084,true)}
   <p class="cl tot" style="top:1152px;font:400 41px/41px Inter;letter-spacing:-2.46px;color:${INK}">Um total de <b style="font-weight:600"><span class="k2">0</span> realizadas</b> no ano</p>`);
  const fa=$('.fa',el),fb=$('.fb',el),N7=$('.n',fa),C7=$('.c',fa),E7=$('.e',fa),K7=$('.k',fb),K8=$('.k2',fb);

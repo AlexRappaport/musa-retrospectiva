@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"dir": "athie-bqq7", "key": "athie"}, {"dir": "bisutti-xj53", "key": "bisutti"}, {"dir": "brasilgrafica-xvo8", "key": "brasilgrafica"}, {"dir": "cercadao-z7qr", "key": "cercadao"}, {"dir": "darklab-ja59", "key": "darklab"}, {"dir": "diadia-r31q", "key": "diadia"}, {"dir": "foseco-7a5u", "key": "foseco"}, {"dir": "ibratec-k6m0", "key": "ibratec"}, {"dir": "jadlog-ygb3", "key": "jadlog"}, {"dir": "oxxo-axr9", "key": "oxxo"}, {"dir": "pereira-ohnf", "key": "pereira"}, {"dir": "petlove-rwb7", "key": "petlove"}, {"dir": "roldao-8yer", "key": "roldao"}, {"dir": "urbia-e8ju", "key": "urbia"}, {"dir": "zamp-dig1", "key": "zamp"}]
+        include: [{"dir": "sbt-fgbv", "key": "sbt"}, {"dir": "daki-9xqd", "key": "daki"}, {"dir": "blackskull-8gbo", "key": "blackskull"}, {"dir": "amazonas-td1e", "key": "amazonas"}, {"dir": "sabin-6u5p", "key": "sabin"}, {"dir": "pinacoteca-snc3", "key": "pinacoteca"}, {"dir": "nubank-sz52", "key": "nubank"}, {"dir": "fito-1fa0", "key": "fito"}, {"dir": "share-448x", "key": "share"}, {"dir": "gero-g3cz", "key": "gero"}, {"dir": "masp-x2n3", "key": "masp"}, {"dir": "jhsf-zull", "key": "jhsf"}, {"dir": "brasilgrafica-xvo8", "key": "brasilgrafica"}, {"dir": "foseco-7a5u", "key": "foseco"}]
     steps:
       - uses: actions/checkout@v4
         with:
