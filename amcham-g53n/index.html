@@ -213,7 +213,7 @@ $('#close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
 // Compartilhar. Celular: gaveta nativa com o vídeo (precisa do Blob). Computador: baixa o MP4 e abre o LinkedIn/WhatsApp Web; Instagram some.
-const SHAREBASE='',FILES={"completo": "Retrospectiva_Musa_2026_amcham_completo.mp4", "quantidades": "Retrospectiva_Musa_2026_amcham_quantidades.mp4", "conquistas": "Retrospectiva_Musa_2026_amcham_conquistas.mp4", "perfil": "Retrospectiva_Musa_2026_amcham_perfil.mp4"};
+const SHAREBASE='https://etlvi0ehifxf1gbw.public.blob.vercel-storage.com/share/',FILES={"completo": "Retrospectiva_Musa_2026_amcham_completo.mp4", "quantidades": "Retrospectiva_Musa_2026_amcham_quantidades.mp4", "conquistas": "Retrospectiva_Musa_2026_amcham_conquistas.mp4", "perfil": "Retrospectiva_Musa_2026_amcham_perfil.mp4"};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
 let canFiles=false;try{canFiles=!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'x.mp4',{type:'video/mp4'})]}))}catch(e){}
 const MOBILE=canFiles&&matchMedia('(pointer:coarse)').matches;
