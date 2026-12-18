@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"dir": "sbt-fgbv", "key": "sbt"}, {"dir": "daki-9xqd", "key": "daki"}, {"dir": "blackskull-8gbo", "key": "blackskull"}, {"dir": "amazonas-td1e", "key": "amazonas"}, {"dir": "sabin-6u5p", "key": "sabin"}, {"dir": "pinacoteca-snc3", "key": "pinacoteca"}, {"dir": "nubank-sz52", "key": "nubank"}, {"dir": "fito-1fa0", "key": "fito"}, {"dir": "share-448x", "key": "share"}, {"dir": "gero-g3cz", "key": "gero"}, {"dir": "masp-x2n3", "key": "masp"}, {"dir": "jhsf-zull", "key": "jhsf"}, {"dir": "brasilgrafica-xvo8", "key": "brasilgrafica"}, {"dir": "foseco-7a5u", "key": "foseco"}]
+        include: [{"dir": "teixeira-vzgi", "key": "teixeira"}, {"dir": "cabana-5bgz", "key": "cabana"}, {"dir": "stnicholas-csm9", "key": "stnicholas"}, {"dir": "clubfasano-0at1", "key": "clubfasano"}, {"dir": "osaka-f1cg", "key": "osaka"}, {"dir": "cidade-cqgn", "key": "cidade"}, {"dir": "amcham-g53n", "key": "amcham"}, {"dir": "mafra-1n9f", "key": "mafra"}, {"dir": "mobly-7qek", "key": "mobly"}, {"dir": "generalmills-uk4v", "key": "generalmills"}, {"dir": "ibratec-k6m0", "key": "ibratec"}, {"dir": "sabin-6u5p", "key": "sabin"}, {"dir": "pinacoteca-snc3", "key": "pinacoteca"}]
     steps:
       - uses: actions/checkout@v4
         with:
