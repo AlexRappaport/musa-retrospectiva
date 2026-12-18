@@ -27,6 +27,7 @@ for (let i = 0; i < sc.length; i++) {
 ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
 const T = f / FPS, tc = marks['Conquistas do ano'], ts = marks['Revelação do perfil'];
 const cut = (a, z, name) => execFileSync('ffmpeg', ['-loglevel','error','-y','-ss',String(a),'-to',String(z),'-i',full,'-c:v','libx264','-preset','veryfast','-crf','23','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-movflags','+faststart',`${out}/Retrospectiva_Musa_2026_${key}_${name}.mp4`]);
-cut(0, tc, 'quantidades'); cut(tc, ts, 'conquistas'); cut(ts, T, 'perfil');
+if (tc != null) { cut(0, tc, 'quantidades'); cut(tc, ts, 'conquistas'); } else cut(0, ts, 'quantidades');  // sem conquistas: sem esse corte
+cut(ts, T, 'perfil');
 execFileSync('ffmpeg', ['-loglevel','error','-y','-i',full,'-vf','scale=720:1280','-c:v','libx264','-preset','veryfast','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',`${out}/${key}_web.mp4`]);
 console.log('done', key, T.toFixed(1));

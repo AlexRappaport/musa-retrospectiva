@@ -230,7 +230,7 @@ $$('.sb').forEach(b=>b.addEventListener('click',async()=>{
  if(!ready[k]){b.disabled=true;toast('Preparando vídeo…');
   try{const bl=await (await fetch(SHAREBASE+FILES[k])).blob();ready[k]=new File([bl],FILES[k],{type:'video/mp4'});toast('Pronto — toque de novo para compartilhar')}
   catch(e){toast('Não deu — baixe o MP4')}b.disabled=false;return}
- try{await navigator.share({files:[ready[k]],title:'Retrospectiva Musa 2026'})}catch(e){}
+ try{await navigator.share({files:[ready[k]],title:'Minha retrospectiva de resíduos 2026',text:'Veja a minha retrospectiva de resíduos de 2026'})}catch(e){}
 }));
 </script>
 </body>
