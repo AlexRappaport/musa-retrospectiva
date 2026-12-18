@@ -7,11 +7,16 @@ on:
     branches: [main]
     paths: ['.render/share-request.txt']
 permissions:
-  contents: write
+  contents: read
 jobs:
   share:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        key: ["amazonas", "amcham", "athie", "bisutti", "blackskull", "brasilgrafica", "cabana", "cercadao", "cidade", "clubfasano", "daki", "darklab", "diadia", "fito", "foseco", "generalmills", "gero", "ibratec", "jadlog", "jhsf", "mafra", "masp", "mobly", "nubank", "osaka", "oxxo", "pereira", "petlove", "pinacoteca", "roldao", "sabin", "sbt", "share", "stnicholas", "teixeira", "urbia", "zamp"]
     env:
       GH_TOKEN: ${{ github.token }}
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
@@ -25,14 +30,13 @@ jobs:
       - name: Checa o token
         run: test -n "$BLOB_READ_WRITE_TOKEN" || (echo "Falta o segredo BLOB_READ_WRITE_TOKEN" && exit 1)
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - name: Baixa os vídeos do Release e gera as versões leves
+      - name: Baixa os vídeos do cliente e gera as versões leves
         run: |
           mkdir -p src share
-          gh release download videos -R ${{ github.repository }} -p 'Retrospectiva_Musa_2026_*.mp4' -D src
+          gh release download videos -R ${{ github.repository }} -p "Retrospectiva_Musa_2026_${{ matrix.key }}_*.mp4" -D src
+          ls src
           for f in src/*.mp4; do
-            ffmpeg -loglevel error -y -i "$f" -c:v libx264 -preset veryfast -b:v 4M -maxrate 5M -bufsize 10M -pix_fmt yuv420p -movflags +faststart "share/$(basename "$f")"
+            ffmpeg -loglevel error -y -i "$f" -c:v libx264 -preset veryfast -b:v 4M -maxrate 5M -bufsize 10M -pix_fmt yuv420p -c:a copy -movflags +faststart "share/$(basename "$f")"
           done
-          du -sh share
+          du -sh share/*
       - run: cd .render && npm install --silent @vercel/blob@1 && node share.mjs ../share
-      - name: Publica a lista de links no Release
-        run: gh release upload videos .render/share-urls.json --clobber -R ${{ github.repository }}
