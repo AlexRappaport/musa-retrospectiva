@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{"dir": "beacon-pmpq", "key": "beacon"}, {"dir": "shopper-8kao", "key": "shopper"}, {"dir": "mcassab-cm7e", "key": "mcassab"}, {"dir": "varejao-ctu8", "key": "varejao"}, {"dir": "adventista-kn2o", "key": "adventista"}, {"dir": "ism-vtkm", "key": "ism"}, {"dir": "brasmetal-ii05", "key": "brasmetal"}, {"dir": "paguemenos-5sav", "key": "paguemenos"}, {"dir": "innova-ow0p", "key": "innova"}]
+        include: [{"dir": "darklab-ja59", "key": "darklab"}, {"dir": "generalmills-uk4v", "key": "generalmills"}, {"dir": "mafra-1n9f", "key": "mafra"}]
     steps:
       - uses: actions/checkout@v4
         with:
