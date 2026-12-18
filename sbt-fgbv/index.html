@@ -201,11 +201,12 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i<4?i*.12:0)+'s';io.observe(el)});
 const modal=$('#modal'),fr=$('#play'),SEC=[null,null,'Conquistas do ano','Revelação do perfil'];
 function jump(i){const w=fr.contentWindow;if(!w||!w.SCENES||!SEC[i])return;const k=w.SCENES.findIndex(x=>x.name===SEC[i]);if(k<0)return;let n=0;const step=()=>{try{w.goTo(k)}catch(e){}};setTimeout(step,600)}
-const WEB='https://github.com/AlexRappaport/musa-retrospectiva/releases/download/videos/sbt_web.mp4',LOW=(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4);
-function toVideo(){if(!WEB)return;const v=document.createElement('video');v.src=WEB;v.controls=true;v.playsInline=true;v.autoplay=true;v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#3f78e6';fr.src='about:blank';fr.style.display='none';$('#stage').appendChild(v);v.play().catch(()=>{})}
-function watch(){const w=fr.contentWindow;if(!w||!WEB)return;let n=0,t0=0;const f=t=>{if(!t0)t0=t;n++;if(t-t0<3000)w.requestAnimationFrame(f);else if(n/((t-t0)/1000)<22)toVideo()};setTimeout(()=>w.requestAnimationFrame(f),800)}
+const WEB='https://github.com/AlexRappaport/musa-retrospectiva/releases/download/videos/sbt_web.mp4',PHONE=matchMedia('(pointer:coarse)').matches||innerWidth<820,LOW=PHONE||(navigator.deviceMemory&&navigator.deviceMemory<4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<4);
+const CUTS=['completo','quantidades','conquistas','perfil'];
+function toVideo(i){const src=(typeof SHAREBASE!=='undefined'&&SHAREBASE)?SHAREBASE+FILES[CUTS[i||0]]:WEB;if(!src)return;const v=document.createElement('video');v.src=src;v.preload='auto';v.controls=true;v.playsInline=true;v.autoplay=true;v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#3f78e6';fr.src='about:blank';fr.style.display='none';$('#stage').appendChild(v);v.play().catch(()=>{})}
+function watch(){const w=fr.contentWindow;if(!w||!WEB)return;let n=0,t0=0;const f=t=>{if(!t0)t0=t;n++;if(t-t0<3000)w.requestAnimationFrame(f);else if(n/((t-t0)/1000)<22)toVideo(0)};setTimeout(()=>w.requestAnimationFrame(f),800)}
 function open(i){document.body.classList.add('playing');modal.classList.add('on');modal.setAttribute('aria-hidden','false');
- if(LOW&&WEB){toVideo();return}
+ if(LOW){toVideo(i);return}
  fr.style.display='';fr.onload=()=>{jump(i||0);watch();try{fr.contentWindow.focus()}catch(e){}};fr.src='play.html?t='+Date.now()}
 function close(){document.body.classList.remove('playing');modal.classList.remove('on');modal.setAttribute('aria-hidden','true');fr.src='about:blank';$$('#stage video').forEach(v=>v.remove())}
 $$('[data-play]').forEach(el=>el.addEventListener('click',()=>open(+el.dataset.play||0)));
